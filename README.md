@@ -18,3 +18,9 @@
 重启 DSH 后，在对话里直接说“画一只橘猫坐在窗台上看夕阳”。模型应调用 `hy_generate_image`，图片会作为附件出现在回复中。
 
 只支持文生图，不支持图生图或局部修改。
+
+## v0.2.0 配置界面与更新
+
+- 设置 → 插件 → dsh-hy-image 卡片里填 baseURL / apiKey / model / timeoutMs，保存即生效（volatile）。找不到卡片时仍可手写 profile 的 `cordis.patch.yml` 里 `dsh-hy-image` 条目的 `config:`。
+- `autoUpdateCheck`（默认开）：启动时查 GitHub 最新 release，只提示不自动装；网络失败静默。
+- 卡片显示当前/最新版本，有新版出现「更新」按钮：点击后 host 半先备份 `cordis.patch.yml`（同目录 `.bak-hy-image-<时间戳>`），再在 profile 目录执行 `pnpm add github:hy521/dsh-hy-image` 并回显输出；完成后需重启 DSH 引擎生效。更新接口仅接受本机（loopback）请求。
